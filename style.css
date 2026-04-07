@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    --accent-color: #fdcb6e;
+    --bg-color: #f7f9fc;
+    --card-bg: #ffffff;
+    --text-color: #2d3436;
+    --highlight-color: #ff7675;
+    --slot-bg: #dfe6e9;
+    --slot-border: #b2bec3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-color);
+}
+
+.app-container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 900px;
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #636e72;
+    margin-bottom: 30px;
+}
+
+/* リズム盤スタイル */
+.rhythm-board-container {
+    position: relative;
+    margin-bottom: 40px;
+    background: #f1f2f6;
+    border-radius: 20px;
+    padding: 20px;
+    display: inline-block;
+}
+
+.rhythm-board {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.slot {
+    width: 80px;
+    height: 80px;
+    background: var(--slot-bg);
+    border: 3px dashed var(--slot-border);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    cursor: pointer;
+}
+
+.slot:hover {
+    background: #ecf0f1;
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.slot.active {
+    background: var(--accent-color);
+    border-style: solid;
+    border-color: #f39c12;
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.6);
+}
+
+.slot img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* 再生ヘッド */
+.playhead {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 80px;
+    height: 100px;
+    background: rgba(108, 92, 231, 0.2);
+    border: 2px solid var(--primary-color);
+    border-radius: 15px;
+    pointer-events: none;
+    transition: left 0.1s linear;
+    display: none;
+    z-index: 10;
+}
+
+/* パレットスタイル */
+.palette-container {
+    margin-bottom: 40px;
+}
+
+.palette-container h2 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.palette {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.part {
+    width: 100px;
+    padding: 10px;
+    background: #fff;
+    border: 2px solid #eee;
+    border-radius: 15px;
+    cursor: grab;
+    transition: all 0.2s;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.part:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-color: var(--primary-color);
+}
+
+.part:active {
+    cursor: grabbing;
+}
+
+.part img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 5px;
+}
+
+.part span {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.hint {
+    margin-top: 15px;
+    color: var(--highlight-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* コントロールパネル */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn.primary {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+}
+
+.btn.primary:hover {
+    background: #5b4cc4;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.5);
+}
+
+.btn.secondary {
+    background: #fab1a0;
+    color: white;
+}
+
+.btn.secondary:hover {
+    background: #ff7675;
+}
+
+.rhythm-selector {
+    margin-top: 20px;
+    background: #f1f2f6;
+    padding: 20px;
+    border-radius: 20px;
+    width: 100%;
+}
+
+.rhythm-selector label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+#rhythm-select {
+    width: 80%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid var(--primary-color);
+    font-size: 1.1rem;
+    outline: none;
+}
+
+footer {
+    margin-top: 50px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    font-size: 0.8rem;
+    color: #b2bec3;
+}
+
+/* ドラッグ中のスタイル */
+.dragging {
+    opacity: 0.5;
+}
+
+/* パーツが入ったときのスタイル */
+.slot.filled {
+    border-style: solid;
+    background: #fff;
+}
+
+/* アニメーション */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.active img {
+    animation: pulse 0.2s ease-in-out;
+}

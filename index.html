@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>リズム・ボディ・ビート | 小学生向けリズム学習アプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>リズム・ボディ・ビート</h1>
+            <p>すきな ばしょに からだの パーツを おいて、リズムを つくろう！</p>
+        </header>
+
+        <main>
+            <!-- リズム盤（シーケンサー） -->
+            <section class="rhythm-board-container">
+                <div id="rhythm-board" class="rhythm-board">
+                    <div class="slot" data-index="0"></div>
+                    <div class="slot" data-index="1"></div>
+                    <div class="slot" data-index="2"></div>
+                    <div class="slot" data-index="3"></div>
+                    <div class="slot" data-index="4"></div>
+                    <div class="slot" data-index="5"></div>
+                    <div class="slot" data-index="6"></div>
+                    <div class="slot" data-index="7"></div>
+                </div>
+                <div id="playhead" class="playhead"></div>
+            </section>
+
+            <!-- パーツパレット -->
+            <section class="palette-container">
+                <h2>からだの パーツ</h2>
+                <div class="palette">
+                    <div class="part" draggable="true" data-type="head" id="part-head">
+                        <img src="assets/head.png" alt="あたま">
+                        <span>あたま</span>
+                    </div>
+                    <div class="part" draggable="true" data-type="shoulder" id="part-shoulder">
+                        <img src="assets/shoulder.png" alt="かた">
+                        <span>かた</span>
+                    </div>
+                    <div class="part" draggable="true" data-type="hand" id="part-hand">
+                        <img src="assets/hand.png" alt="て">
+                        <span>て</span>
+                    </div>
+                    <div class="part" draggable="true" data-type="knee" id="part-knee">
+                        <img src="assets/knee.png" alt="ひざ">
+                        <span>ひざ</span>
+                    </div>
+                    <div class="part" draggable="true" data-type="foot" id="part-foot">
+                        <img src="assets/foot.png" alt="あし">
+                        <span>あし</span>
+                    </div>
+                </div>
+                <p class="hint">パーツを リズムばんに ドラッグしてね！</p>
+            </section>
+
+            <!-- コントロールパネル -->
+            <section class="controls">
+                <button id="play-btn" class="btn primary">再生（さいせい）</button>
+                <button id="clear-btn" class="btn secondary">ぜんぶ 消す（けす）</button>
+                
+                <div class="rhythm-selector">
+                    <label for="rhythm-select">リズムを 選（えら）ぼう：</label>
+                    <select id="rhythm-select">
+                        <option value="0">1. ゆっくり (BPM 60)</option>
+                        <option value="1">2. おさんぽ (BPM 80)</option>
+                        <option value="2">3. 元気よく (BPM 100)</option>
+                        <option value="3">4. ダンス (BPM 120)</option>
+                        <option value="4">5. かなり速い (BPM 140)</option>
+                        <option value="5">6. 超スーパー速い (BPM 160)</option>
+                        <option value="6">7. スイング (JAZZ風)</option>
+                        <option value="7">8. おどり (3びょうし)</option>
+                        <option value="8">9. サンバ (おまつり)</option>
+                        <option value="9">10. 行進（マーチ）</option>
+                    </select>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 リズム・ボディ・ビート制作チーム</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
